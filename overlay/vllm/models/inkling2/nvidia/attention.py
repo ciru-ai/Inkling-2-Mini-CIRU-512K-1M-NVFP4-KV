@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """Inkling2 attention: relative-bias GQA with short-conv K/V, L2-clipped
 q/k/r, gated output and per-token attention sinks."""
 
@@ -316,6 +315,26 @@ class Inkling2Attention(nn.Module, AttentionLayerBase):
 
     def process_weights_after_loading(self) -> None:
         self.rel_proj_shifted = shift_rel_proj(self.rel_logits_proj, self.is_local)
+        import os as _os
+        _use_fp8 = _os.getenv("INKLING_SM120_FP8_ATTN", "0") == "1"
+        _use_int8 = _os.getenv("INKLING_SM120_INT8_ATTN", "0") == "1" and not _use_fp8
+        if (
+            (_use_fp8 or _use_int8)
+            and self.qkvr.weight.dtype == torch.bfloat16
+            and self.wo_ud.weight.dtype == torch.bfloat16
+        ):
+            if _use_fp8:
+                from .ops.fp8_sm120 import quantize_weight_fp8_per_row, sm12x_fp8_linear
+                self._qkvr_q, self._qkvr_sc = quantize_weight_fp8_per_row(self.qkvr.weight.data)
+                self._wo_q, self._wo_sc = quantize_weight_fp8_per_row(self.wo_ud.weight.data)
+                self._attn_q_linear = sm12x_fp8_linear
+            else:
+                from .ops.int8_sm120 import quantize_weight_int8_per_row, sm12x_int8_linear
+                self._qkvr_q, self._qkvr_sc = quantize_weight_int8_per_row(self.qkvr.weight.data)
+                self._wo_q, self._wo_sc = quantize_weight_int8_per_row(self.wo_ud.weight.data)
+                self._attn_q_linear = sm12x_int8_linear
+            self.qkvr.weight.data = torch.empty((0,), dtype=torch.bfloat16, device=self._qkvr_q.device)
+            self.wo_ud.weight.data = torch.empty((0,), dtype=torch.bfloat16, device=self._wo_q.device)
 
     def get_attn_backend(self) -> type[AttentionBackend]:
         return Inkling2AttentionBackend
@@ -340,6 +359,25 @@ class Inkling2Attention(nn.Module, AttentionLayerBase):
     ) -> list[torch.Tensor]:
         # ``linear`` on the weight bypasses the layer (and a LoRA wrapper's
         # forward), so the LoRA deltas are added here (no-op without LoRA).
+        w_q = getattr(self, "_qkvr_q", None)
+        if w_q is not None:
+            q_lin = self._attn_q_linear
+            w_sc = self._qkvr_sc
+            if x_k is x_q and x_v is x_q:
+                projected = q_lin(x_q, w_q, w_sc)
+                add_linear_lora(self.qkvr, projected, x_q, range(6))
+                return list(projected.split(self.split_sizes, dim=-1)[:6])
+            q_side, kv_size = sum(self.split_sizes[:4]), self.split_sizes[4]
+            q_end = sum(self.q_side_splits)
+            k_end = q_side + kv_size
+            q_end_16 = min(w_q.shape[0], ((q_end + 15) // 16) * 16)
+            projected = q_lin(x_q, w_q[:q_end_16], w_sc[:q_end_16])[:, :q_end]
+            k = q_lin(x_k, w_q[q_side:k_end], w_sc[q_side:k_end])
+            v = q_lin(x_v, w_q[k_end : k_end + kv_size], w_sc[k_end : k_end + kv_size])
+            add_linear_lora(self.qkvr, projected, x_q, range(4))
+            add_linear_lora(self.qkvr, k, x_k, [4])
+            add_linear_lora(self.qkvr, v, x_v, [5])
+            return [*projected.split(self.q_side_splits, dim=-1)[:4], k, v]
         weight = self.qkvr.weight
         if x_k is x_q and x_v is x_q:
             projected = linear(x_q, weight)
@@ -410,7 +448,11 @@ class Inkling2Attention(nn.Module, AttentionLayerBase):
             output,
             pass_idx,
         )
-        out = linear(output, self.wo_ud.weight, out)
+        wo_q = getattr(self, "_wo_q", None)
+        if wo_q is not None:
+            out = self._attn_q_linear(output, wo_q, self._wo_sc, out=out)
+        else:
+            out = linear(output, self.wo_ud.weight, out)
         add_linear_lora(self.wo_ud, out, output)
         return out
 

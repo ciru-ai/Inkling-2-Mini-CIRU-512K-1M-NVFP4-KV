@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """Low-M BF16 tensor-core projections for SM120/SM121 (with Split-K & PDL)."""
 
 import os

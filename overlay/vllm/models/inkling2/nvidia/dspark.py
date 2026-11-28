@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """Inkling2 DSpark draft (`mtp.safetensors`): an anchor plus mask block run
 through a small dense transformer over DFlare-mixed target-feature K/V, then a
 recurrent (`rnn_hidden`) Markov head. Numerics follow the reference

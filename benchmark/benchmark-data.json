@@ -1,0 +1,409 @@
+{
+  "meta": {
+    "title": "Inkling 2 Mini on RTX 5090: Ciru Blackwell Edition vs. Strata CUDA 0.1.71",
+    "date": "2026-11-28",
+    "hardware": "NVIDIA GeForce RTX 5090 (32 GiB GDDR7, Blackwell sm_120, 170 SMs)",
+    "model_official": "thinkingmachines/Inkling-2-Mini (rev 6e7c8248)",
+    "model_unbound": "nokeepai/Inkling-2-Mini-Unbound (v3)",
+    "drafter": "incoai/Inkling-2-Mini-DFlash2",
+    "competitor": "Strata CUDA 0.1.71 (strata-inkling 0.1.71, Inkling-2-Mini-SQv2-20.strata + DFlash 2)",
+    "methodology": "Back-to-back measurements on the same RTX 5090 32 GiB GPU using identical OpenAI-compatible HTTP client harnesses, LPT zero-idle queue scheduling (all 164 tasks pre-queued at t=0), and sandboxed EvalPlus HumanEval+ grading (164 tasks, 80x hidden tests)."
+  },
+  "humaneval_plus": [
+    {
+      "system": "Ciru Blackwell \u00b7 Official \u00b7 64 slots (minimal)",
+      "slots": 64,
+      "effort": "minimal",
+      "wall_s": 15.28,
+      "agg_tg": 4069.6,
+      "tasks_per_s": 10.74,
+      "tokens": 62164,
+      "passed": 148,
+      "total": 164,
+      "pass_at_1": 90.24,
+      "tag": "ciru"
+    },
+    {
+      "system": "Ciru Blackwell \u00b7 Official \u00b7 64 slots (low)",
+      "slots": 64,
+      "effort": "low",
+      "wall_s": 17.75,
+      "agg_tg": 3702.3,
+      "tasks_per_s": 9.24,
+      "tokens": 65710,
+      "passed": 152,
+      "total": 164,
+      "pass_at_1": 92.68,
+      "tag": "ciru"
+    },
+    {
+      "system": "Ciru Blackwell \u00b7 Unbound v3 \u00b7 32 slots (low)",
+      "slots": 32,
+      "effort": "low",
+      "wall_s": 22.49,
+      "agg_tg": 2441.3,
+      "tasks_per_s": 7.29,
+      "tokens": 54906,
+      "passed": 150,
+      "total": 164,
+      "pass_at_1": 91.46,
+      "tag": "unbound"
+    },
+    {
+      "system": "Ciru Blackwell \u00b7 Official \u00b7 32 slots (low)",
+      "slots": 32,
+      "effort": "low",
+      "wall_s": 23.49,
+      "agg_tg": 3047.1,
+      "tasks_per_s": 6.98,
+      "tokens": 71590,
+      "passed": 147,
+      "total": 164,
+      "pass_at_1": 89.63,
+      "tag": "ciru"
+    },
+    {
+      "system": "Strata 0.1.71 \u00b7 SQv2-20 \u00b7 32 slots (low)",
+      "slots": 32,
+      "effort": "low",
+      "wall_s": 88.22,
+      "agg_tg": 757.2,
+      "tasks_per_s": 1.86,
+      "tokens": 66797,
+      "passed": 152,
+      "total": 164,
+      "pass_at_1": 92.68,
+      "tag": "strata"
+    }
+  ],
+  "concurrency_short_t0": [
+    {
+      "streams": 4,
+      "ciru_agg": 901.8,
+      "ciru_sum": 1064.0,
+      "ciru_wall": 1.14,
+      "strata_agg": 483.4,
+      "strata_sum": 549.5,
+      "strata_wall": 2.12,
+      "unbound_agg": 928.3
+    },
+    {
+      "streams": 8,
+      "ciru_agg": 1600.7,
+      "ciru_sum": 1911.9,
+      "ciru_wall": 1.28,
+      "strata_agg": 797.4,
+      "strata_sum": 894.2,
+      "strata_wall": 2.57,
+      "unbound_agg": 1600.9
+    },
+    {
+      "streams": 16,
+      "ciru_agg": 2562.3,
+      "ciru_sum": 3178.3,
+      "ciru_wall": 1.6,
+      "strata_agg": 731.6,
+      "strata_sum": 847.2,
+      "strata_wall": 5.6,
+      "unbound_agg": 2356.2
+    },
+    {
+      "streams": 32,
+      "ciru_agg": 3951.5,
+      "ciru_sum": 5142.9,
+      "ciru_wall": 2.07,
+      "strata_agg": 1067.1,
+      "strata_sum": 1270.9,
+      "strata_wall": 7.68,
+      "unbound_agg": 2800.2
+    },
+    {
+      "streams": 64,
+      "ciru_agg": 5804.9,
+      "ciru_sum": 7625.7,
+      "ciru_wall": 2.82,
+      "strata_agg": 419.0,
+      "strata_sum": 538.2,
+      "strata_wall": 39.1,
+      "unbound_agg": null
+    }
+  ],
+  "concurrency_short_t06": [
+    {
+      "streams": 32,
+      "ciru_agg": 3655.2,
+      "ciru_sum": 4652.2,
+      "ciru_wall": 2.24,
+      "strata_agg": 1109.1,
+      "strata_sum": 1292.1,
+      "strata_wall": 7.39
+    },
+    {
+      "streams": 64,
+      "ciru_agg": 4117.2,
+      "ciru_sum": 7049.3,
+      "ciru_wall": 3.98,
+      "strata_agg": 406.9,
+      "strata_sum": 516.4,
+      "strata_wall": 40.26
+    }
+  ],
+  "concurrency_4k_t0": [
+    {
+      "streams": 4,
+      "prompt_total": 20504,
+      "ciru_wall": 2.61,
+      "ciru_pp": 20295.0,
+      "strata_wall": 11.74,
+      "strata_pp": 2805.7
+    },
+    {
+      "streams": 8,
+      "prompt_total": 41008,
+      "ciru_wall": 3.85,
+      "ciru_pp": 20181.9,
+      "strata_wall": 23.36,
+      "strata_pp": 2396.3
+    },
+    {
+      "streams": 16,
+      "prompt_total": 82016,
+      "ciru_wall": 6.48,
+      "ciru_pp": 18988.7,
+      "strata_wall": 46.56,
+      "strata_pp": 2159.4
+    },
+    {
+      "streams": 32,
+      "prompt_total": 164032,
+      "ciru_wall": 12.5,
+      "ciru_pp": 15899.6,
+      "strata_wall": 92.12,
+      "strata_pp": 2043.6
+    }
+  ],
+  "single_stream_b1": {
+    "t0": [
+      {
+        "prompt": "Short Code",
+        "ciru_official": 421.1,
+        "ciru_unbound": 472.0,
+        "strata_sqv2": 361.9
+      },
+      {
+        "prompt": "Python Tarjan",
+        "ciru_official": 397.3,
+        "ciru_unbound": 393.5,
+        "strata_sqv2": 285.3
+      },
+      {
+        "prompt": "C++20 RingBuf",
+        "ciru_official": 364.9,
+        "ciru_unbound": 360.1,
+        "strata_sqv2": 318.1
+      },
+      {
+        "prompt": "Math Proof",
+        "ciru_official": 443.9,
+        "ciru_unbound": 605.5,
+        "strata_sqv2": 357.7
+      },
+      {
+        "prompt": "Mean (T=0.0)",
+        "ciru_official": 406.8,
+        "ciru_unbound": 457.8,
+        "strata_sqv2": 330.8
+      }
+    ],
+    "t06": [
+      {
+        "prompt": "Short Code",
+        "ciru_official": 397.2,
+        "ciru_unbound": 401.3,
+        "strata_sqv2": 197.3
+      },
+      {
+        "prompt": "Python Tarjan",
+        "ciru_official": 343.3,
+        "ciru_unbound": 392.0,
+        "strata_sqv2": 195.7
+      },
+      {
+        "prompt": "C++20 RingBuf",
+        "ciru_official": 332.4,
+        "ciru_unbound": 410.2,
+        "strata_sqv2": 159.4
+      },
+      {
+        "prompt": "Math Proof",
+        "ciru_official": 527.0,
+        "ciru_unbound": 631.3,
+        "strata_sqv2": 258.2
+      },
+      {
+        "prompt": "Mean (T=0.6)",
+        "ciru_official": 400.0,
+        "ciru_unbound": 458.7,
+        "strata_sqv2": 202.7
+      }
+    ]
+  },
+  "prefill_sweep": [
+    {
+      "tier": "C1 \u00b7 4K (T=0.6)",
+      "ciru_pp": 19611.6,
+      "strata_pp": 18606.3
+    },
+    {
+      "tier": "C1 \u00b7 8K (T=0.0)",
+      "ciru_pp": 19503.4,
+      "strata_pp": 18987.4
+    },
+    {
+      "tier": "C4 \u00b7 4K (20.5K)",
+      "ciru_pp": 20295.0,
+      "strata_pp": 2805.7
+    },
+    {
+      "tier": "C8 \u00b7 4K (41.0K)",
+      "ciru_pp": 20181.9,
+      "strata_pp": 2396.3
+    },
+    {
+      "tier": "C32 \u00b7 4K (164K)",
+      "ciru_pp": 15899.6,
+      "strata_pp": 2043.6
+    }
+  ],
+  "fidelity_official_bf16kv": [
+    {
+      "name": "Gold MXFP8 \u00b7 BF16 KV (Ref)",
+      "vram_gib": 17.64,
+      "ppl": 1.8464,
+      "ppl_delta_pct": 0.0,
+      "kl_mean": 0.0,
+      "kl_max": 0.0,
+      "top1_pct": 100.0
+    },
+    {
+      "name": "Official Stock MXFP8 \u00b7 FP8 KV",
+      "vram_gib": 17.64,
+      "ppl": 1.8383,
+      "ppl_delta_pct": -0.44,
+      "kl_mean": 0.00953,
+      "kl_max": 0.361,
+      "top1_pct": 98.21
+    },
+    {
+      "name": "Ciru L20\u201323 Opt NVFP4 \u00b7 BF16 KV",
+      "vram_gib": 15.87,
+      "ppl": 1.8532,
+      "ppl_delta_pct": 0.37,
+      "kl_mean": 0.00219,
+      "kl_max": 0.287,
+      "top1_pct": 98.98
+    },
+    {
+      "name": "Ciru Full Weights (+INT8/FP8) \u00b7 BF16 KV",
+      "vram_gib": 14.83,
+      "ppl": 1.8451,
+      "ppl_delta_pct": -0.07,
+      "kl_mean": 0.01018,
+      "kl_max": 0.299,
+      "top1_pct": 97.27
+    },
+    {
+      "name": "Ciru Full Blackwell Stack (+NVFP4 KV)",
+      "vram_gib": 14.83,
+      "ppl": 1.8497,
+      "ppl_delta_pct": 0.18,
+      "kl_mean": 0.01304,
+      "kl_max": 0.505,
+      "top1_pct": 97.61
+    }
+  ],
+  "fidelity_unbound_bf16kv": [
+    {
+      "name": "Unbound v3 Gold MXFP8 \u00b7 BF16 KV (Ref)",
+      "vram_gib": 17.64,
+      "ppl": 1.9182,
+      "ppl_delta_pct": 0.0,
+      "kl_mean": 0.0,
+      "kl_max": 0.0,
+      "top1_pct": 100.0
+    },
+    {
+      "name": "Unbound v3 Stock MXFP8 \u00b7 FP8 KV",
+      "vram_gib": 17.64,
+      "ppl": 1.9264,
+      "ppl_delta_pct": 0.43,
+      "kl_mean": 0.01407,
+      "kl_max": 5.739,
+      "top1_pct": 97.7
+    },
+    {
+      "name": "Unbound v3 Stock MXFP8 \u00b7 NVFP4 KV",
+      "vram_gib": 17.64,
+      "ppl": 1.9355,
+      "ppl_delta_pct": 0.9,
+      "kl_mean": 0.01504,
+      "kl_max": 2.663,
+      "top1_pct": 97.36
+    },
+    {
+      "name": "Ciru Blackwell Unbound v3 Full Stack",
+      "vram_gib": 14.83,
+      "ppl": 1.9288,
+      "ppl_delta_pct": 0.55,
+      "kl_mean": 0.01393,
+      "kl_max": 1.126,
+      "top1_pct": 97.96
+    }
+  ],
+  "capabilities": {
+    "needle_93k": {
+      "tokens": 92905,
+      "ttft_s": 11.13,
+      "pp_tps": 8349.3,
+      "tg_tps": 296.6,
+      "hit": true
+    },
+    "needle_186k": {
+      "tokens": 186504,
+      "ttft_s": 32.67,
+      "pp_tps": 5709.0,
+      "tg_tps": 282.8,
+      "hit": true
+    },
+    "vision_live": {
+      "enabled": true,
+      "images_per_prompt": 4,
+      "dflash2_active": true,
+      "tg_tps": 558.2,
+      "exact_match": true
+    },
+    "tool_calling": {
+      "parser": "inkling",
+      "dflash2_active": true,
+      "exact_json": true
+    },
+    "context_profiles": [
+      {
+        "profile": "512K Vision + DFlash 2 (p16)",
+        "max_len": 524288,
+        "kv_pool_tokens": 532982,
+        "vision": true,
+        "dflash2": true,
+        "loaded_gib": 16.55
+      },
+      {
+        "profile": "1M Context Agent Swarm (p32)",
+        "max_len": 1048576,
+        "kv_pool_tokens": 1060917,
+        "vision": false,
+        "dflash2": false,
+        "loaded_gib": 14.83
+      }
+    ]
+  }
+}

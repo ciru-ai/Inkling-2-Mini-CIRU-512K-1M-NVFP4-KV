@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """Inkling2 relative-bias paged attention for Hopper and SM12x (Triton).
 
 Stands in for tml_fa4 (prefill) and the tcgen05 decode/verify kernel of

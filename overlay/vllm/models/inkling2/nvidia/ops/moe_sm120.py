@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """SM120/121 expert GEMMs with native NVFP4 + native MXFP8 MMA, Split-K & PDL.
 
 Unmodified-weight RTX 5090 (170-SM) optimizations over upstream b426b46:
@@ -458,11 +457,14 @@ def bmm(
 
     if tuned:
         if plan.tile <= 16:
-            block_m, block_n, block_k, num_warps, stages = 16, 64, 512, 4, 2
+            if k <= 1152:
+                block_m, block_n, block_k, num_warps, stages = 16, 32, 256, 2, 3
+            else:
+                block_m, block_n, block_k, num_warps, stages = 16, 64, 256, 4, 3
         elif plan.tile <= 64:
-            block_m, block_n, block_k, num_warps, stages = 64, 64, 512, 4, 2
+            block_m, block_n, block_k, num_warps, stages = 64, 64, 256, 4, 3
         else:
-            block_m, block_n, block_k, num_warps, stages = 128, 128, 256, 8, 2
+            block_m, block_n, block_k, num_warps, stages = 128, 64, 256, 4, 3
         pdl = True
     else:
         block_m, block_n, block_k, num_warps = 32, 64, 512, 4

@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """SM120 batched Triton kernels for Inkling2LoopDecoderLayer.blend.
 
 Replaces the two tiny-M cuBLAS `torch.bmm` calls (which fall back to Ampere

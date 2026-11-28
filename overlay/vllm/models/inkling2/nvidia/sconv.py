@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """Inkling2 short convolutions with their state kept in a sliding-window cache.
 
 Each decoder layer owns one `InklingConvState` (shared with Inkling v1)

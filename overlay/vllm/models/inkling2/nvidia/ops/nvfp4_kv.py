@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """Blackwell SM120 NVFP4 KV cache pack/unpack kernels (fouroversix_mae).
 
 Storage layout for head_dim=128 (zero hybrid page-padding waste):

@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-# Modified by Ciru for Blackwell and NVFP4 KV caching.
 """SM120 DSpark fused add_softcap_argmax & Markov head Split-K GEMV helpers."""
 
 import torch

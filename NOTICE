@@ -1,8 +1,14 @@
-Inkling 2 Mini CIRU 512K/1M (NVFP4-KV)
+Inkling 2 Mini · CIRU Blackwell Edition v3 (sm_120 · 512K/1M)
 
-Upstream Inkling 2 Mini model and DSpark draft weights are from Thinking Machines Lab
-(https://huggingface.co/thinkingmachines/Inkling-2-Mini).
+Upstream Inkling 2 Mini model and bundled DSpark draft weights are from Thinking Machines Lab
+(https://huggingface.co/thinkingmachines/Inkling-2-Mini, Apache 2.0).
+
+DFlash 2 speculative drafter weights are from Inco AI
+(https://huggingface.co/incoai/Inkling-2-Mini-DFlash2).
 
 The runtime overlay includes code from the vLLM project
-(https://github.com/vllm-project/vllm). Copyright contributors to the vLLM project.
-Ciru modified the NVIDIA runtime for Blackwell and NVFP4 KV caching.
+(https://github.com/vllm-project/vllm, Apache 2.0). Copyright contributors to the vLLM project.
+
+Ciru (Ciru Inference Lab) engineered the E4M3-optimal L20–23 NVFP4 quantization,
+per-row INT8 W8A16 lm_head and DFlash 2 kernels, per-row FP8 E4M3 attention kernels,
+in-graph FLASH_ATTN DFlash 2 integration, power-of-2 NVFP4 KV cache, and sm_120 MoE tuning.
